@@ -1,0 +1,47 @@
+---
+import Cta from '../Cta.astro'
+import Icon from '../Icon.astro'
+import {paragraphs} from '../../lib/text'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'storyBlock'>
+}
+
+const {node} = Astro.props
+const lines = (node.badgeText ?? '').split('\n').map((line) => line.trim()).filter(Boolean)
+---
+
+<section class="band band-soft" id={node.anchor || undefined}>
+  <div class:list={['wrap', 'split', node.mediaFirst === false && 'is-flipped']}>
+    <div class="frame-wrap rise">
+      {node.image && (
+        <div class="frame">
+          <img src={node.image} alt={node.imageAlt || ''} width="640" height="480" />
+        </div>
+      )}
+      {lines.length > 0 && (
+        <p class="badge">
+          <Icon name="earth-asia" size={26} />
+          <span>{lines.map((line) => <em>{line}</em>)}</span>
+        </p>
+      )}
+    </div>
+    <div class="rise">
+      {node.eyebrow && <p class="kicker">{node.eyebrow}</p>}
+      <h2>{node.heading}</h2>
+      {paragraphs(node.body).map((paragraph) => <p>{paragraph}</p>)}
+      {node.points && node.points.length > 0 && (
+        <ul class="checks checks-dark">
+          {node.points.map((point) => (
+            <li><Icon name="check" size={12} />{point}</li>
+          ))}
+        </ul>
+      )}
+      <div class="hero-actions">
+        <Cta cta={node.primaryCta} arrow />
+        <Cta cta={node.secondaryCta} variant="ghost-dark" />
+      </div>
+    </div>
+  </div>
+</section>

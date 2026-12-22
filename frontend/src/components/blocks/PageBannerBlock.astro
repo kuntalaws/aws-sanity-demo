@@ -1,0 +1,22 @@
+---
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'pageBannerBlock'>
+}
+
+const {node} = Astro.props
+---
+
+<section class="banner" id={node.anchor || undefined}>
+  <div class="wrap">
+    {node.eyebrow && <p class="kicker kicker-dark">{node.eyebrow}</p>}
+    <h1>{node.title}</h1>
+    {node.intro && <p>{node.intro}</p>}
+    <p class="crumbs">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>{node.title}</span>
+    </p>
+  </div>
+</section>

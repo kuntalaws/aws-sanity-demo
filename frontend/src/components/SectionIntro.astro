@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow?: string | null
+  heading?: string | null
+  intro?: string | null
+  light?: boolean
+}
+
+const {eyebrow, heading, intro, light = false} = Astro.props
+---
+
+<header class:list={['section-intro', 'rise', {light}]}>
+  {eyebrow && <p class="kicker">{eyebrow}</p>}
+  {heading && <h2>{heading}</h2>}
+  {intro && <p>{intro}</p>}
+</header>

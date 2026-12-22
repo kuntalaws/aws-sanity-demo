@@ -1,0 +1,32 @@
+# Dependencies & builds
+node_modules/
+dist/
+frontend/dist/
+studio/dist/
+.astro/
+.sanity/
+*.tsbuildinfo
+
+# Intermediate output of `npm run typegen`. The generated types it feeds
+# (frontend/src/sanity/sanity.types.ts) ARE committed, so the frontend builds
+# without running the Studio.
+studio/schema.json
+
+# Secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# OS / logs
+.DS_Store
+*.log
+
+# Reference-only project from another team (not part of this build)
+Pingree-main/
+
+
+
+# Deployment metadata
+.vercel/
+.netlify/

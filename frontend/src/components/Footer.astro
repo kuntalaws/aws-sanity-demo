@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro'
+import type {SiteSettings} from '../sanity/lib/settings'
+
+interface Props {
+  settings: SiteSettings
+}
+
+const {settings} = Astro.props
+const year = new Date().getFullYear()
+const copyright = (settings.copyright || '').replaceAll('{year}', String(year))
+const words = (settings.logoLine || settings.siteName).split(/\s+/)
+---
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand brand-light" href="/" aria-label={settings.siteName}>
+        {settings.logoLight && <img src={settings.logoLight} alt="" width="92" height="46" />}
+        <span class="brand-words">
+          {words.map((word, index) => (
+            <>
+              {index > 0 ? ' ' : ''}
+              {word === settings.logoAccent ? <b>{word}</b> : word}
+            </>
+          ))}
+        </span>
+      </a>
+      {settings.footerBlurb && <p>{settings.footerBlurb}</p>}
+    </div>
+    <div>
+      {settings.footerCompanyTitle && <h2>{settings.footerCompanyTitle}</h2>}
+      <ul>
+        {settings.footerCompany?.map((link) => (
+          <li><a href={link.href}><Icon name="chevron-right" size={11} />{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      {settings.footerServicesTitle && <h2>{settings.footerServicesTitle}</h2>}
+      <ul>
+        {settings.footerServices?.map((link) => (
+          <li><a href={link.href}><Icon name="chevron-right" size={11} />{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      {settings.footerContactTitle && <h2>{settings.footerContactTitle}</h2>}
+      <ul class="foot-contact">
+        {settings.address && (
+          <li><Icon name="pin" size={14} /><span>{settings.address}</span></li>
+        )}
+        {settings.phones && settings.phones.length > 0 && (
+          <li>
+            <Icon name="phone" size={14} />
+            <span>
+              {settings.phones.map((phone) => <a href={phone.href}>{phone.label}</a>)}
+            </span>
+          </li>
+        )}
+        {settings.email && (
+          <li><Icon name="mail" size={14} /><a href={`mailto:${settings.email}`}>{settings.email}</a></li>
+        )}
+      </ul>
+      <form class="news" data-newsletter>
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" required placeholder={settings.newsletterPlaceholder || 'Your email address'} />
+        <button type="submit" aria-label="Subscribe"><Icon name="paper-plane" size={15} /></button>
+      </form>
+      <p class="news-note" data-news-note hidden>Thanks. You’re on the list.</p>
+    </div>
+  </div>
+  <div class="foot-base">
+    <div class="wrap">
+      {copyright && <p>{copyright}</p>}
+      {settings.credit && <p>{settings.credit}</p>}
+    </div>
+  </div>
+</footer>
+<button class="to-top" type="button" data-top aria-label="Back to top" hidden>
+  <Icon name="arrow-up" size={16} />
+</button>

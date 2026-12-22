@@ -1,0 +1,24 @@
+---
+import PageBlock from './PageBlock.astro'
+import type { PageBuilderBlock } from './types'
+
+/**
+ * A run of page-builder blocks, as every route renders one. This is where
+ * shared sections flatten: a `sharedSection` renders as its own blocks through
+ * the same <PageBlock /> as everything else, so referencing a section is
+ * indistinguishable from having added its blocks to the page directly.
+ *
+ * That flattening is a rule about how content nests, so it lives here once
+ * rather than in each route that renders a page.
+ */
+type Props = { blocks?: PageBuilderBlock[] | null }
+const { blocks } = Astro.props
+---
+
+{
+  blocks?.map((block) =>
+    block._type === 'sharedSection'
+      ? block.section?.blocks?.map((inner) => <PageBlock node={inner} />)
+      : <PageBlock node={block} />,
+  )
+}

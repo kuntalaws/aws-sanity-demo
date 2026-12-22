@@ -1,0 +1,68 @@
+---
+import Cta from '../Cta.astro'
+import Icon from '../Icon.astro'
+import {FLOW_ICONS} from '../../lib/icons'
+import {paragraphs} from '../../lib/text'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'aiBlock'>
+}
+
+const {node} = Astro.props
+const accents = ['a1', 'a2', 'a3', 'a4']
+---
+
+<section class="ai-band" id={node.anchor || undefined}>
+  <div class="wrap">
+    <div class="ai-top">
+      <div class="rise">
+        {node.eyebrow && <p class="kicker kicker-dark">{node.eyebrow}</p>}
+        <h2>{node.heading}</h2>
+        {paragraphs(node.body).map((paragraph) => <p>{paragraph}</p>)}
+        {node.points && node.points.length > 0 && (
+          <ul class="checks">
+            {node.points.map((point) => (
+              <li><Icon name="check" size={12} />{point}</li>
+            ))}
+          </ul>
+        )}
+        <div class="hero-actions">
+          <Cta cta={node.primaryCta} arrow />
+          <Cta cta={node.secondaryCta} variant="ghost" />
+        </div>
+      </div>
+      {node.steps && node.steps.length > 0 && (
+        <div class="flow-card rise">
+          {node.flowTitle && (
+            <p class="flow-title"><Icon name="diagram-project" size={16} />{node.flowTitle}</p>
+          )}
+          <ol class="flow-list">
+            {node.steps.map((step, index) => (
+              <li>
+                <span class:list={['flow-ico', `n${index + 1}`]}><Icon name={FLOW_ICONS[step.title || ''] || 'circle'} size={16} /></span>
+                <span>
+                  <strong>{step.title}</strong>
+                  {step.detail && <small>{step.detail}</small>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
+    {node.capabilities && node.capabilities.length > 0 && (
+      <div class="cap-grid">
+        {node.capabilities.map((item, index) => (
+          <article class="cap rise">
+            <span class:list={['icon-blob', accents[index % accents.length]]}>
+              <Icon name={item.icon} size={22} />
+            </span>
+            <h3>{item.title}</h3>
+            {item.text && <p>{item.text}</p>}
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

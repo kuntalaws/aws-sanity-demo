@@ -1,0 +1,39 @@
+---
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import {CHIP_ICONS} from '../../lib/icons'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'skillsBlock'>
+}
+
+const {node} = Astro.props
+const accents = ['a1', 'a2', 'a3', 'a4']
+---
+
+<section class="band band-dark" id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} light />
+    <div class="skill-grid">
+      {node.groups?.map((group, index) => (
+        <article class:list={['skill-card', 'rise', group.wide && 'is-wide']}>
+          <header>
+            <span class:list={['icon-blob', accents[index % accents.length]]}>
+              <Icon name={group.icon} size={20} />
+            </span>
+            <h3>{group.title}</h3>
+          </header>
+          <ul class="pills">
+            {group.items?.map((item) => (
+              <li>
+                {CHIP_ICONS[item] && <Icon name={CHIP_ICONS[item]} size={15} />}
+                {item}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

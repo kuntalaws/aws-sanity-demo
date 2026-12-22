@@ -1,0 +1,84 @@
+---
+import Icon from '../Icon.astro'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'contactBlock'>
+}
+
+const {node} = Astro.props
+const accents = ['a1', 'a2', 'a3', 'a4']
+---
+
+<section class="band" id={node.anchor || undefined}>
+  <div class="wrap">
+    <div class="contact-layout">
+      <div>
+        {node.eyebrow && <p class="kicker">{node.eyebrow}</p>}
+        <h2>{node.heading}</h2>
+        {node.intro && <p>{node.intro}</p>}
+        {node.channels?.map((channel, index) => (
+          <article class="info-card">
+            <span class:list={['icon-blob', accents[index % accents.length]]}>
+              <Icon name={channel.icon} size={20} />
+            </span>
+            <div>
+              <h3>{channel.label}</h3>
+              {channel.entries?.map((entry) =>
+                entry.href ? <a href={entry.href}>{entry.text}</a> : <p>{entry.text}</p>,
+              )}
+            </div>
+          </article>
+        ))}
+        {node.hours && node.hours.length > 0 && (
+          <div class="hours">
+            {node.hoursTitle && <h3>{node.hoursTitle}</h3>}
+            <ul>
+              {node.hours.map((row) => (
+                <li><span>{row.label}</span><span>{row.value}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      <form class="form-card" data-contact data-email={node.recipient || undefined} novalidate>
+        {node.formTitle && <h2>{node.formTitle}</h2>}
+        {node.formIntro && <p>{node.formIntro}</p>}
+        <div class="fields">
+          <label class="field">Full Name *
+            <input name="name" required autocomplete="name" />
+          </label>
+          <label class="field">Email Address *
+            <input name="email" type="email" required autocomplete="email" />
+          </label>
+          <label class="field">Phone Number
+            <input name="phone" autocomplete="tel" />
+          </label>
+          <label class="field">Subject *
+            <select name="subject" required>
+              <option value="">Select a service</option>
+              {node.subjects?.map((subject) => <option value={subject}>{subject}</option>)}
+            </select>
+          </label>
+          <label class="field is-full">Your Message *
+            <textarea name="message" required></textarea>
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit">{node.submitLabel || 'Send Message'}</button>
+        <p class="form-success" data-success hidden>{node.successMessage}</p>
+        {node.privacyNote && <p class="fine">{node.privacyNote}</p>}
+      </form>
+    </div>
+
+    {node.mapUrl && (
+      <div class="map-band">
+        {node.mapTitle && <h2>{node.mapTitle}</h2>}
+        {node.mapIntro && <p>{node.mapIntro}</p>}
+        <div class="map-frame">
+          <iframe src={node.mapUrl} title={node.mapTitle || 'Map'} loading="lazy"></iframe>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

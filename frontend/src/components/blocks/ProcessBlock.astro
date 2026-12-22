@@ -1,0 +1,27 @@
+---
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'processBlock'>
+}
+
+const {node} = Astro.props
+---
+
+<section class="band band-soft" id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} />
+    <ol class="process">
+      {node.steps?.map((step, index) => (
+        <li class="step rise">
+          <span class="step-no">{index + 1}</span>
+          <span class="step-icon"><Icon name={step.icon} size={28} /></span>
+          <h3>{step.title}</h3>
+          {step.text && <p>{step.text}</p>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

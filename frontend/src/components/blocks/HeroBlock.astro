@@ -1,0 +1,73 @@
+---
+import Cta from '../Cta.astro'
+import Icon from '../Icon.astro'
+import {titleParts} from '../../lib/text'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'heroBlock'>
+}
+
+const {node} = Astro.props
+const parts = titleParts(node.title || '', node.highlight)
+const slides = (node.slides ?? []).filter((slide) => slide?.image)
+---
+
+<section class="hero" id={node.anchor || undefined} data-hero>
+  <div class="wrap hero-grid">
+    <div class="hero-copy rise">
+      {node.eyebrow && (
+        <p class="kicker kicker-dark">
+          <Icon name={node.eyebrowIcon} size={14} />
+          {node.eyebrow}
+        </p>
+      )}
+      <h1 class="hero-title">
+        {parts.map((part) => (part.mark ? <span class="mark">{part.text}</span> : part.text))}
+      </h1>
+      {node.body && <p class="lead">{node.body}</p>}
+      <div class="hero-actions">
+        <Cta cta={node.primaryCta} arrow />
+        <Cta cta={node.secondaryCta} variant="ghost" />
+      </div>
+      {node.points && node.points.length > 0 && (
+        <ul class="points">
+          {node.points.map((point) => (
+            <li class="point">
+              <span><Icon name={point.icon} size={16} /></span>
+              {point.label}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    {slides.length > 0 && (
+      <div class="hero-visual rise">
+        <div class="slide-card">
+          <div class="slider" data-slider data-autoplay="5500">
+            <div class="slide-track" data-track>
+              {slides.map((slide) => (
+                <div class="slide" data-slide>
+                  <img src={slide.image} alt={slide.alt || ''} width="960" height="460" />
+                </div>
+              ))}
+            </div>
+            <div class="dots" data-dots></div>
+          </div>
+        </div>
+        {node.chips?.map((chip, index) => (
+          <p class:list={['float-chip', index === 0 ? 'chip-a' : 'chip-b', chip.tone === 'warm' && 'is-warm']}>
+            <span><Icon name={chip.icon} size={15} /></span>
+            {chip.label}
+          </p>
+        ))}
+      </div>
+    )}
+  </div>
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path fill="#ffffff" d="M0 40c180 30 320 30 480 8 180-24 300-8 480 10 160 16 320 8 480-18V70H0V40z"></path>
+    </svg>
+  </div>
+</section>

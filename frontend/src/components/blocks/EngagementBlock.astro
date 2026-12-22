@@ -1,0 +1,40 @@
+---
+import Cta from '../Cta.astro'
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'engagementBlock'>
+}
+
+const {node} = Astro.props
+---
+
+<section class="engage" id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} light />
+    <div class="model-grid">
+      {node.cards?.map((card) => (
+        <article class="model rise">
+          <span class="icon-blob a1"><Icon name={card.icon} size={22} /></span>
+          <h3>{card.title}</h3>
+          {card.text && <p>{card.text}</p>}
+          {card.points && card.points.length > 0 && (
+            <ul>
+              {card.points.map((point) => (
+                <li><Icon name="check" size={12} />{point}</li>
+              ))}
+            </ul>
+          )}
+          {card.bestFor && (
+            <p class="best-for"><span>Best for</span>{card.bestFor}</p>
+          )}
+        </article>
+      ))}
+    </div>
+    {node.cta?.label && (
+      <p class="engage-cta"><Cta cta={node.cta} variant="light" arrow /></p>
+    )}
+  </div>
+</section>

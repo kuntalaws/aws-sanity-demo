@@ -1,0 +1,38 @@
+---
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'testimonialsBlock'>
+}
+
+const {node} = Astro.props
+---
+
+<section class="band band-soft" id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} />
+    <div class="quote-slider" data-slider data-autoplay="7000" data-peek="2">
+      <div class="quote-track" data-track>
+        {node.quotes?.map((quote) => (
+          <article class="quote" data-slide>
+            <Icon name="quote" size={42} />
+            <p class="stars" aria-label={`${quote.stars || 5} stars`}>
+              {'★'.repeat(quote.stars || 5)}
+            </p>
+            <p>“{quote.quote}”</p>
+            <footer>
+              <span class="avatar">{quote.initials}</span>
+              <span>
+                <strong>{quote.name}</strong>
+                <small>{quote.role}</small>
+              </span>
+            </footer>
+          </article>
+        ))}
+      </div>
+      <div class="dots" data-dots></div>
+    </div>
+  </div>
+</section>

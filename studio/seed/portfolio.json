@@ -1,0 +1,597 @@
+[
+  {
+    "sortOrder": 0,
+    "title": "unation.com",
+    "platform": "Custom Website with AI",
+    "url": "https://www.unation.com/",
+    "image": "assets/img/portfolio/unation.jpg",
+    "alt": "Screenshot of the unation.com website",
+    "tags": [
+      "Laravel",
+      "Python",
+      "React"
+    ],
+    "categories": [
+      "ai",
+      "wordpress"
+    ],
+    "badge": "AI"
+  },
+  {
+    "sortOrder": 1,
+    "title": "formfree.com",
+    "platform": "WordPress",
+    "url": "https://formfree.com/",
+    "image": "assets/img/portfolio/formfree.jpg",
+    "alt": "Screenshot of the formfree.com website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 2,
+    "title": "icpg.co",
+    "platform": "WordPress",
+    "url": "https://icpg.co/",
+    "image": "assets/img/portfolio/icpg.jpg",
+    "alt": "Screenshot of the icpg.co website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 3,
+    "title": "esprovisions.com",
+    "platform": "Shopify",
+    "url": "https://esprovisions.com/",
+    "image": "assets/img/portfolio/esprovisions.jpg",
+    "alt": "Screenshot of the esprovisions.com website",
+    "tags": [],
+    "categories": [
+      "ecommerce",
+      "shopify"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 4,
+    "title": "auriemma.group",
+    "platform": "WordPress",
+    "url": "https://auriemma.group/",
+    "image": "assets/img/portfolio/auriemma.jpg",
+    "alt": "Screenshot of the auriemma.group website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 5,
+    "title": "sellhoffman.com",
+    "platform": "WordPress",
+    "url": "https://sellhoffman.com/",
+    "image": "assets/img/portfolio/sellhoffman.jpg",
+    "alt": "Screenshot of the sellhoffman.com website",
+    "tags": [
+      "ACF",
+      "Gutenberg",
+      "jQuery"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 6,
+    "title": "amsstorage.com",
+    "platform": "WordPress",
+    "url": "https://amsstorage.com/",
+    "image": "assets/img/portfolio/amsstorage.jpg",
+    "alt": "Screenshot of the amsstorage.com website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 7,
+    "title": "parallaxproductions.com",
+    "platform": "WordPress",
+    "url": "https://parallaxproductions.com/",
+    "image": "assets/img/portfolio/parallax.jpg",
+    "alt": "Screenshot of the parallaxproductions.com website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 8,
+    "title": "group3aviation.com",
+    "platform": "WordPress",
+    "url": "https://group3aviation.com/",
+    "image": "assets/img/portfolio/group3aviation.jpg",
+    "alt": "Screenshot of the group3aviation.com website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 9,
+    "title": "wga.com",
+    "platform": "WordPress",
+    "url": "https://www.wga.com/",
+    "image": "assets/img/portfolio/wga.jpg",
+    "alt": "Screenshot of the wga.com website",
+    "tags": [
+      "ACF",
+      "Flexible Content"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 10,
+    "title": "newenglandforestry.org",
+    "platform": "WordPress",
+    "url": "https://newenglandforestry.org/",
+    "image": "assets/img/portfolio/nefa.jpg",
+    "alt": "Screenshot of the newenglandforestry.org website",
+    "tags": [
+      "ACF",
+      "Gutenberg",
+      "jQuery"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 11,
+    "title": "wordibly.com",
+    "platform": "WordPress",
+    "url": "https://wordibly.com/",
+    "image": "assets/img/portfolio/wordibly.jpg",
+    "alt": "Screenshot of the wordibly.com website",
+    "tags": [
+      "ACF",
+      "Gutenberg",
+      "jQuery"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 12,
+    "title": "davismalm.com",
+    "platform": "WordPress",
+    "url": "https://www.davismalm.com/",
+    "image": "assets/img/portfolio/davismalm.jpg",
+    "alt": "Screenshot of the davismalm.com website",
+    "tags": [
+      "jQuery",
+      "SCSS",
+      "Animation"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 13,
+    "title": "statewide.com",
+    "platform": "WordPress",
+    "url": "https://statewide.com/",
+    "image": "assets/img/portfolio/statewide.jpg",
+    "alt": "Screenshot of the statewide.com website",
+    "tags": [
+      "ACF",
+      "jQuery",
+      "SCSS"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 14,
+    "title": "amoskeagbeverages.com",
+    "platform": "WordPress",
+    "url": "https://www.amoskeagbeverages.com/",
+    "image": "assets/img/portfolio/amoskeag.jpg",
+    "alt": "Screenshot of the amoskeagbeverages.com website",
+    "tags": [
+      "ACF",
+      "Gutenberg",
+      "jQuery"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 15,
+    "title": "volitioncapital.com",
+    "platform": "WordPress",
+    "url": "https://www.volitioncapital.com/",
+    "image": "assets/img/portfolio/volition.jpg",
+    "alt": "Screenshot of the volitioncapital.com website",
+    "tags": [
+      "ACF",
+      "Flexible Content"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 16,
+    "title": "ajletizio.com",
+    "platform": "WordPress",
+    "url": "https://ajletizio.com/",
+    "image": "assets/img/portfolio/ajletizio.jpg",
+    "alt": "Screenshot of the ajletizio.com website",
+    "tags": [
+      "ACF",
+      "Gutenberg",
+      "jQuery"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 17,
+    "title": "meadowsofficeinteriors.com",
+    "platform": "WordPress",
+    "url": "https://meadowsofficeinteriors.com/",
+    "image": "assets/img/portfolio/meadows.jpg",
+    "alt": "Screenshot of the meadowsofficeinteriors.com website",
+    "tags": [
+      "ACF",
+      "jQuery",
+      "SCSS"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 18,
+    "title": "tributeequinenutrition.com",
+    "platform": "Shopify",
+    "url": "https://tributeequinenutrition.com/",
+    "image": "assets/img/portfolio/tribute.jpg",
+    "alt": "Screenshot of the tributeequinenutrition.com website",
+    "tags": [],
+    "categories": [
+      "ecommerce",
+      "shopify"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 19,
+    "title": "taranash.com",
+    "platform": "Shopify",
+    "url": "https://taranash.com/",
+    "image": "assets/img/portfolio/taranash.jpg",
+    "alt": "Screenshot of the taranash.com website",
+    "tags": [],
+    "categories": [
+      "ecommerce",
+      "shopify"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 20,
+    "title": "theoliverthomas.com",
+    "platform": "Shopify",
+    "url": "https://theoliverthomas.com/",
+    "image": "assets/img/portfolio/oliverthomas.jpg",
+    "alt": "Screenshot of the theoliverthomas.com website",
+    "tags": [],
+    "categories": [
+      "ecommerce",
+      "shopify"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 21,
+    "title": "shop.sccnh.org",
+    "platform": "WooCommerce",
+    "url": "https://shop.sccnh.org/",
+    "image": "assets/img/portfolio/sccnhshop.jpg",
+    "alt": "Screenshot of the shop.sccnh.org website",
+    "tags": [],
+    "categories": [
+      "ecommerce",
+      "woocommerce"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 22,
+    "title": "apertio.ch",
+    "platform": "WordPress",
+    "url": "https://apertio.ch/",
+    "image": "assets/img/portfolio/apertio.jpg",
+    "alt": "Screenshot of the apertio.ch website",
+    "tags": [
+      "ACF",
+      "jQuery",
+      "Animation"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 23,
+    "title": "goedvergoed.be",
+    "platform": "WordPress",
+    "url": "https://www.goedvergoed.be/",
+    "image": "assets/img/portfolio/goedvergoed.jpg",
+    "alt": "Screenshot of the goedvergoed.be website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 24,
+    "title": "aggeres.com",
+    "platform": "WordPress",
+    "url": "https://www.aggeres.com/",
+    "image": "assets/img/portfolio/aggeres.jpg",
+    "alt": "Screenshot of the aggeres.com website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 25,
+    "title": "bathroomdesign.be",
+    "platform": "WordPress",
+    "url": "https://bathroomdesign.be/",
+    "image": "assets/img/portfolio/bathroomdesign.jpg",
+    "alt": "Screenshot of the bathroomdesign.be website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 26,
+    "title": "orthopoint.group",
+    "platform": "WordPress",
+    "url": "https://orthopoint.group/",
+    "image": "assets/img/portfolio/orthopoint.jpg",
+    "alt": "Screenshot of the orthopoint.group website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 27,
+    "title": "bouwsmederijloots.be",
+    "platform": "WordPress",
+    "url": "https://bouwsmederijloots.be/",
+    "image": "assets/img/portfolio/bouwsmederij.jpg",
+    "alt": "Screenshot of the bouwsmederijloots.be website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 28,
+    "title": "babickavodka.com",
+    "platform": "HTML, CSS &amp; jQuery",
+    "url": "https://www.babickavodka.com/",
+    "image": "assets/img/portfolio/babickavodka.jpg",
+    "alt": "Screenshot of the babickavodka.com website",
+    "tags": [
+      "Animation",
+      "Responsive"
+    ],
+    "categories": [
+      "html"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 29,
+    "title": "thebrentfordproject.com",
+    "platform": "WordPress",
+    "url": "https://www.thebrentfordproject.com/",
+    "image": "assets/img/portfolio/brentford.jpg",
+    "alt": "Screenshot of the thebrentfordproject.com website",
+    "tags": [
+      "jQuery",
+      "Animation"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 30,
+    "title": "londoncityisland.com",
+    "platform": "WordPress",
+    "url": "https://www.londoncityisland.com/",
+    "image": "assets/img/portfolio/londoncityisland.jpg",
+    "alt": "Screenshot of the londoncityisland.com website",
+    "tags": [
+      "jQuery",
+      "Animation"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 31,
+    "title": "embassygardens.com",
+    "platform": "WordPress",
+    "url": "https://www.embassygardens.com/",
+    "image": "assets/img/portfolio/embassygardens.jpg",
+    "alt": "Screenshot of the embassygardens.com website",
+    "tags": [
+      "jQuery",
+      "Animation"
+    ],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 32,
+    "title": "ladymargaret.lbhf.sch.uk",
+    "platform": "Drupal",
+    "url": "https://ladymargaret.lbhf.sch.uk/",
+    "image": "assets/img/portfolio/ladymargaret.jpg",
+    "alt": "Screenshot of the ladymargaret.lbhf.sch.uk website",
+    "tags": [],
+    "categories": [
+      "cms"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 33,
+    "title": "tacodivebar.com",
+    "platform": "WordPress",
+    "url": "https://tacodivebar.com/",
+    "image": "assets/img/portfolio/tacodivebar.jpg",
+    "alt": "Screenshot of the tacodivebar.com website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 34,
+    "title": "morganwendellman.com",
+    "platform": "WordPress · Avada",
+    "url": "https://morganwendellman.com/",
+    "image": "assets/img/portfolio/morganwendellman.jpg",
+    "alt": "Screenshot of the morganwendellman.com website",
+    "tags": [],
+    "categories": [
+      "wordpress"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 35,
+    "title": "carbonintegration.co.uk",
+    "platform": "Elementor",
+    "url": "https://carbonintegration.co.uk/",
+    "image": "assets/img/portfolio/carbonintegration.jpg",
+    "alt": "Screenshot of the carbonintegration.co.uk website",
+    "tags": [
+      "Animation"
+    ],
+    "categories": [
+      "wordpress",
+      "elementor"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 36,
+    "title": "extendyourteam.com",
+    "platform": "Elementor",
+    "url": "https://www.extendyourteam.com/",
+    "image": "assets/img/portfolio/extendyourteam.jpg",
+    "alt": "Screenshot of the extendyourteam.com website",
+    "tags": [
+      "Animation"
+    ],
+    "categories": [
+      "wordpress",
+      "elementor"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 37,
+    "title": "keel-london.com",
+    "platform": "Elementor",
+    "url": "https://keel-london.com/",
+    "image": "assets/img/portfolio/keel.jpg",
+    "alt": "Screenshot of the keel-london.com website",
+    "tags": [
+      "Animation"
+    ],
+    "categories": [
+      "wordpress",
+      "elementor"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 38,
+    "title": "cubastion.com",
+    "platform": "Elementor",
+    "url": "https://cubastion.com/",
+    "image": "assets/img/portfolio/cubastion.jpg",
+    "alt": "Screenshot of the cubastion.com website",
+    "tags": [],
+    "categories": [
+      "wordpress",
+      "elementor"
+    ],
+    "badge": ""
+  },
+  {
+    "sortOrder": 39,
+    "title": "netxpose.com",
+    "platform": "Elementor",
+    "url": "https://netxpose.com/",
+    "image": "assets/img/portfolio/netxpose.jpg",
+    "alt": "Screenshot of the netxpose.com website",
+    "tags": [],
+    "categories": [
+      "wordpress",
+      "elementor"
+    ],
+    "badge": ""
+  }
+]

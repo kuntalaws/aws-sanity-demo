@@ -1,0 +1,21 @@
+---
+import Cta from '../Cta.astro'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'ctaBlock'>
+}
+
+const {node} = Astro.props
+---
+
+<section class="invite" id={node.anchor || undefined}>
+  <div class="wrap">
+    <h2>{node.heading}</h2>
+    {node.text && <p>{node.text}</p>}
+    <div class="hero-actions center">
+      <Cta cta={node.primaryCta} variant="light" arrow />
+      <Cta cta={node.secondaryCta} variant="ghost" />
+    </div>
+  </div>
+</section>

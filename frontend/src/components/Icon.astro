@@ -1,0 +1,12 @@
+---
+import {faClass} from '../lib/icons'
+
+interface Props {
+  name?: string | null
+  size?: number
+}
+
+const {name, size = 16} = Astro.props
+---
+
+<i class:list={['icon', faClass(name)]} style={`font-size:${size}px`} aria-hidden="true"></i>

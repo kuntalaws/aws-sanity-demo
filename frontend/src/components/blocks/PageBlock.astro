@@ -1,0 +1,63 @@
+---
+import AiBlock from './AiBlock.astro'
+import ContactBlock from './ContactBlock.astro'
+import CtaBlock from './CtaBlock.astro'
+import EngagementBlock from './EngagementBlock.astro'
+import ExpertiseBlock from './ExpertiseBlock.astro'
+import FaqBlock from './FaqBlock.astro'
+import FeatureGridBlock from './FeatureGridBlock.astro'
+import HeroBlock from './HeroBlock.astro'
+import PageBannerBlock from './PageBannerBlock.astro'
+import PortfolioBlock from './PortfolioBlock.astro'
+import ProcessBlock from './ProcessBlock.astro'
+import ServiceCardsBlock from './ServiceCardsBlock.astro'
+import ServiceRowsBlock from './ServiceRowsBlock.astro'
+import SkillsBlock from './SkillsBlock.astro'
+import StoryBlock from './StoryBlock.astro'
+import TestimonialsBlock from './TestimonialsBlock.astro'
+import type {ContentBlockNode, SectionBlockNode} from './types'
+
+type Props = {node: ContentBlockNode | SectionBlockNode}
+const {node} = Astro.props
+---
+
+{
+  (() => {
+    switch (node._type) {
+      case 'heroBlock':
+        return <HeroBlock node={node} />
+      case 'pageBannerBlock':
+        return <PageBannerBlock node={node} />
+      case 'serviceCardsBlock':
+        return <ServiceCardsBlock node={node} />
+      case 'aiBlock':
+        return <AiBlock node={node} />
+      case 'storyBlock':
+        return <StoryBlock node={node} />
+      case 'engagementBlock':
+        return <EngagementBlock node={node} />
+      case 'processBlock':
+        return <ProcessBlock node={node} />
+      case 'portfolioBlock':
+        return <PortfolioBlock node={node} />
+      case 'skillsBlock':
+        return <SkillsBlock node={node} />
+      case 'testimonialsBlock':
+        return <TestimonialsBlock node={node} />
+      case 'ctaBlock':
+        return <CtaBlock node={node} />
+      case 'featureGridBlock':
+        return <FeatureGridBlock node={node} />
+      case 'expertiseBlock':
+        return <ExpertiseBlock node={node} />
+      case 'serviceRowsBlock':
+        return <ServiceRowsBlock node={node} />
+      case 'faqBlock':
+        return <FaqBlock node={node} />
+      case 'contactBlock':
+        return <ContactBlock node={node} />
+      default:
+        return null
+    }
+  })()
+}

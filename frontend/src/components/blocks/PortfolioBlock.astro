@@ -1,0 +1,124 @@
+---
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import {CHIP_ICONS} from '../../lib/icons'
+import {linkAttrs} from '../../lib/links'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'portfolioBlock'>
+}
+
+const {node} = Astro.props
+const projects = (node.projects ?? []).filter((project) => project?.title)
+const spotlight = node.showSpotlight ? projects.find((project) => project.spotlight) : undefined
+const preferred = [
+  'Custom Website with AI',
+  'WordPress',
+  'Elementor',
+  'E-Commerce',
+  'Drupal',
+  'HTML & jQuery',
+]
+const present = [...new Set(projects.flatMap((project) => project.categories ?? []))]
+const filters = [
+  ...preferred.filter((name) => present.includes(name)),
+  ...present.filter((name) => !preferred.includes(name)),
+]
+
+function countFor(name: string) {
+  return projects.filter((project) => project.categories?.includes(name)).length
+}
+---
+
+<section class:list={['band', node.layout === 'archive' && 'band-soft']} id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} />
+
+    {spotlight && (
+      <article class="spotlight rise">
+        <a class="browser" href={spotlight.url} {...linkAttrs(spotlight.url)} aria-label={`Visit ${spotlight.title}`}>
+          <span class="browser-bar">
+            <i></i><i></i><i></i>
+            <span>{spotlight.title}</span>
+          </span>
+          {spotlight.image && <img src={spotlight.image} alt={spotlight.alt || spotlight.featureTitle || spotlight.title} />}
+        </a>
+        <div class="spotlight-copy">
+          <p class="kicker">
+            <Icon name="wand-magic-sparkles" size={12} />
+            Featured · {spotlight.categories?.[0] || spotlight.platform}
+          </p>
+          <h3>{spotlight.featureTitle || spotlight.title}</h3>
+          {spotlight.summary && <p>{spotlight.summary}</p>}
+          {(spotlight.builtWith?.length || spotlight.tags?.length) && (
+            <>
+              <p class="mini">Built with</p>
+              <ul class="pills pills-light">
+                {(spotlight.builtWith?.length ? spotlight.builtWith : spotlight.tags)?.map((tag) => (
+                  <li>
+                    {CHIP_ICONS[tag] && <Icon name={CHIP_ICONS[tag]} size={14} />}
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <a class="btn btn-primary" href={spotlight.url} {...linkAttrs(spotlight.url)}>
+            Visit {spotlight.title}
+            <Icon name="arrow-up-right-from-square" size={14} />
+          </a>
+        </div>
+      </article>
+    )}
+
+    {node.layout === 'archive' && filters.length > 0 && (
+      <div class="filters" data-filters role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">
+          All <small>({projects.length})</small>
+        </button>
+        {filters.map((name) => (
+          <button type="button" data-filter={name} aria-pressed="false">
+            {name} <small>({countFor(name)})</small>
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class:list={['work-grid', node.layout === 'archive' && 'is-archive']} data-works>
+      {projects.map((project) => (
+        <article class="work rise" data-cats={(project.categories ?? []).join('|')}>
+          <a href={project.url} {...linkAttrs(project.url)} aria-label={`Visit ${project.title}`}>
+            <div class="thumb">
+              {project.image && <img src={project.image} alt={project.alt || project.title} loading="lazy" />}
+              {project.badge && <span class="mini-badge"><Icon name="wand-magic-sparkles" size={12} />{project.badge}</span>}
+              <span class="overlay"><span class="visit">Visit website <Icon name="arrow-up-right-from-square" size={13} /></span></span>
+            </div>
+            <div class="work-meta">
+              <div>
+                <h3>{project.title}</h3>
+                <small>{project.platform}</small>
+                {project.tags && project.tags.length > 0 && (
+                  <ul class="work-tags">
+                    {project.tags.map((tag) => <li>{tag}</li>)}
+                  </ul>
+                )}
+              </div>
+              <Icon name="arrow-up-right-from-square" size={14} />
+            </div>
+          </a>
+        </article>
+      ))}
+      {node.layout !== 'archive' && node.moreTitle && (
+        <article class="work work-more rise">
+          <h3>{node.moreTitle}</h3>
+          {node.moreText && <p>{node.moreText}</p>}
+          {node.moreLabel && node.moreHref && (
+            <a class="btn btn-light" href={node.moreHref}>{node.moreLabel}</a>
+          )}
+        </article>
+      )}
+    </div>
+    {node.layout === 'archive' && <p class="result-count" data-count></p>}
+  </div>
+</section>

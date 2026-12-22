@@ -1,0 +1,52 @@
+---
+import Cta from '../Cta.astro'
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import {paragraphs} from '../../lib/text'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'serviceRowsBlock'>
+}
+
+const {node} = Astro.props
+const tones = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6']
+---
+
+<section class="band" id={node.anchor || undefined}>
+  <div class="wrap">
+    {(node.heading || node.intro) && (
+      <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} />
+    )}
+    <div class="svc-rows">
+      {node.rows?.map((row, index) => (
+        <article class:list={['svc-row', index % 2 === 1 && 'is-flip']} id={row.anchor || undefined}>
+          <div class:list={['svc-visual', tones[index % tones.length]]}>
+            <Icon name={row.icon} size={112} />
+            {row.tags && row.tags.length > 0 && (
+              <ul>
+                {row.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            )}
+          </div>
+          <div>
+            {row.eyebrow && <p class="kicker">{row.eyebrow}</p>}
+            <h2>{row.title}</h2>
+            {paragraphs(row.body).map((paragraph) => <p>{paragraph}</p>)}
+            {row.outcomes && row.outcomes.length > 0 && (
+              <>
+                <h3 class="mini">What you get</h3>
+                <ul class="checks checks-dark">
+                  {row.outcomes.map((item) => (
+                    <li><Icon name="check" size={12} />{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <Cta cta={row.cta} arrow />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

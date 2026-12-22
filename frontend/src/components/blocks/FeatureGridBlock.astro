@@ -1,0 +1,32 @@
+---
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'featureGridBlock'>
+}
+
+const {node} = Astro.props
+const accents = ['a1', 'a2', 'a3', 'a4']
+const inline = node.layout === 'inline'
+---
+
+<section class="band" id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} />
+    <div class:list={['feat-grid', inline && 'is-inline']}>
+      {node.items?.map((item, index) => (
+        <article class="feat rise">
+          <span class:list={['icon-blob', accents[index % accents.length]]}>
+            <Icon name={item.icon} size={22} />
+          </span>
+          <div>
+            <h3>{item.title}</h3>
+            {item.text && <p>{item.text}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

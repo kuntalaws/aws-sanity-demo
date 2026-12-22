@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import PageBody from '../components/blocks/PageBody.astro'
+import Footer from '../components/Footer.astro'
+import { getDraftModeProps } from '../sanity/lib/draft-mode'
+import { loadQuery } from '../sanity/lib/load-query'
+import { loadSettings } from '../sanity/lib/settings'
+import { PAGE_QUERY } from '../sanity/lib/queries'
+import { pageDescription } from '../lib/seo'
+import type { PAGE_QUERYResult } from '../sanity/sanity.types'
+
+export const prerender = false
+
+/**
+ * Every page other than the front one. Identical to index.astro apart from how
+ * the page is found, which is the point of the page builder: `/` and `/about`
+ * run the same blocks through the same components.
+ */
+const { slug } = Astro.params
+
+const draft = getDraftModeProps(Astro.cookies)
+const draftMode = Boolean(draft.perspectiveCookie)
+
+const [settings, { data: page }] = await Promise.all([
+  loadSettings(draft),
+  loadQuery<PAGE_QUERYResult>({ query: PAGE_QUERY, params: { slug }, ...draft }),
+])
+
+if (!page) {
+  return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+
+// The front page answers at `/`. Serving it here too would put one page's
+// content at two addresses, so send everything to the canonical one.
+if (page.isHome) {
+  return Astro.redirect('/', 301)
+}
+---
+
+<BaseLayout
+  title={page.seoTitle || `${page.title} | ${settings.siteName}`}
+  description={page.seoDescription || pageDescription(page.pageBuilder)}
+  draftMode={draftMode}
+>
+  <Header settings={settings} />
+  <main id="content">
+    <PageBody blocks={page.pageBuilder} />
+  </main>
+  <Footer settings={settings} />
+</BaseLayout>

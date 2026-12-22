@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro'
+import type {SiteSettings} from '../sanity/lib/settings'
+
+interface Props {
+  settings: SiteSettings
+}
+
+const {settings} = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+const words = (settings.logoLine || settings.siteName).split(/\s+/)
+
+function current(href?: string | null) {
+  if (!href) return false
+  const clean = href.replace(/\/$/, '') || '/'
+  return clean === path
+}
+---
+
+<a class="skip" href="#content">Skip to content</a>
+<div class="top-strip">
+  <div class="wrap">
+    <p>
+      {settings.phones?.map((phone) => (
+        <a href={phone.href} aria-label={phone.label}>
+          <Icon name={phone.label?.trim().startsWith('+') ? 'whatsapp' : 'phone'} size={13} />
+          <span class="top-label">{phone.label}</span>
+        </a>
+      ))}
+    </p>
+    {settings.email && (
+      <a href={`mailto:${settings.email}`} aria-label={settings.email}>
+        <Icon name="mail" size={13} />
+        <span class="top-label">{settings.email}</span>
+      </a>
+    )}
+  </div>
+</div>
+<header class="mast" data-mast>
+  <div class="wrap mast-inner">
+    <a class="brand" href="/" aria-label={settings.siteName}>
+      {settings.logo && <img src={settings.logo} alt="" width="92" height="46" />}
+      <span class="brand-words">
+        {words.map((word, index) => (
+          <>
+            {index > 0 ? ' ' : ''}
+            {word === settings.logoAccent ? <b>{word}</b> : word}
+          </>
+        ))}
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open menu" data-nav-toggle>
+      <span></span>
+    </button>
+    <nav class="menu" aria-label="Main navigation" data-menu>
+      {settings.navLinks?.map((link) => (
+        <a class:list={['menu-link', current(link.href) && 'is-current']} href={link.href} aria-current={current(link.href) ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+      {settings.quoteLabel && settings.quoteHref && (
+        <a class="btn btn-primary" href={settings.quoteHref}>
+          {settings.quoteLabel}
+          <Icon name="arrow" size={15} />
+        </a>
+      )}
+    </nav>
+  </div>
+</header>
+<div class="backdrop" data-backdrop hidden></div>

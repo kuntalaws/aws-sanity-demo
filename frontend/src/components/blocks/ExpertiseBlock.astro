@@ -1,0 +1,63 @@
+---
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import {CHIP_ICONS} from '../../lib/icons'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'expertiseBlock'>
+}
+
+const {node} = Astro.props
+const tabs = node.tabs ?? []
+---
+
+<section class="band band-soft" id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} />
+    <div class="expert" data-tabs>
+      <div class="tab-list" role="tablist">
+        {tabs.map((tab, index) => (
+          <button
+            type="button"
+            class:list={['tab', index === 0 && 'is-active']}
+            role="tab"
+            aria-selected={index === 0 ? 'true' : 'false'}
+            data-tab={index}
+          >
+            <span class="tab-ico"><Icon name={tab.icon} size={16} /></span>
+            <span>{tab.title}</span>
+            <Icon name="chevron-right" size={11} />
+          </button>
+        ))}
+      </div>
+      {tabs.map((tab, index) => (
+        <div class="panel" role="tabpanel" hidden={index !== 0} data-panel={index}>
+          <h3>{tab.title}</h3>
+          {tab.summary && <p>{tab.summary}</p>}
+          <div class="panel-cols">
+            <div>
+              <h4>What we deliver</h4>
+              <ul class="checks checks-dark">
+                {tab.deliverables?.map((item) => (
+                  <li><Icon name="check" size={12} />{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4>Technologies</h4>
+              <ul class="pills pills-light">
+                {tab.technologies?.map((item) => (
+                  <li>
+                    {CHIP_ICONS[item] && <Icon name={CHIP_ICONS[item]} size={14} />}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

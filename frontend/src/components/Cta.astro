@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro'
+import {linkAttrs} from '../lib/links'
+
+interface Props {
+  cta?: {label?: string | null; href?: string | null} | null
+  variant?: 'primary' | 'ghost' | 'ghost-dark' | 'light'
+  arrow?: boolean
+}
+
+const {cta, variant = 'primary', arrow = false} = Astro.props
+---
+
+{
+  cta?.label && cta.href && (
+    <a class:list={['btn', `btn-${variant}`]} href={cta.href} {...linkAttrs(cta.href)}>
+      {cta.label}
+      {arrow && <Icon name="arrow" size={16} />}
+    </a>
+  )
+}

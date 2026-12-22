@@ -1,0 +1,30 @@
+---
+import Icon from '../Icon.astro'
+import SectionIntro from '../SectionIntro.astro'
+import type {BlockNode} from './types'
+
+interface Props {
+  node: BlockNode<'faqBlock'>
+}
+
+const {node} = Astro.props
+---
+
+<section class="band band-soft" id={node.anchor || undefined}>
+  <div class="wrap">
+    <SectionIntro eyebrow={node.eyebrow} heading={node.heading} intro={node.intro} />
+    <div class="faq" data-faq>
+      {node.items?.map((item) => (
+        <article class="faq-item">
+          <button type="button" aria-expanded="false">
+            <span>{item.question}</span>
+            <span class="plus" aria-hidden="true"><Icon name="plus" size={12} /></span>
+          </button>
+          <div class="faq-panel">
+            <div><p>{item.answer}</p></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

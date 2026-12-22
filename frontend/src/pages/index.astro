@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Header from '../components/Header.astro'
+import PageBody from '../components/blocks/PageBody.astro'
+import Footer from '../components/Footer.astro'
+import { getDraftModeProps } from '../sanity/lib/draft-mode'
+import { loadQuery } from '../sanity/lib/load-query'
+import { loadSettings } from '../sanity/lib/settings'
+import { HOME_QUERY } from '../sanity/lib/queries'
+import { pageDescription } from '../lib/seo'
+import type { HOME_QUERYResult } from '../sanity/sanity.types'
+
+export const prerender = false
+
+/**
+ * The site root. Renders whichever page Site Settings points at, through the
+ * same blocks as any other page — the front page is an ordinary page, it just
+ * answers here as well, and its own slug redirects here.
+ */
+const draft = getDraftModeProps(Astro.cookies)
+const draftMode = Boolean(draft.perspectiveCookie)
+
+const [settings, { data: page }] = await Promise.all([
+  loadSettings(draft),
+  loadQuery<HOME_QUERYResult>({ query: HOME_QUERY, ...draft }),
+])
+
+// No front page chosen yet, or the chosen one was deleted. 404 is the honest
+// answer — better than rendering something nobody meant to publish here.
+if (!page) {
+  return new Response(null, { status: 404, statusText: 'Not Found' })
+}
+---
+
+<BaseLayout
+  title={page.seoTitle || `${page.title} | ${settings.siteName}`}
+  description={page.seoDescription || pageDescription(page.pageBuilder)}
+  draftMode={draftMode}
+>
+  <Header settings={settings} />
+  <main id="content">
+    <PageBody blocks={page.pageBuilder} />
+  </main>
+  <Footer settings={settings} />
+</BaseLayout>
