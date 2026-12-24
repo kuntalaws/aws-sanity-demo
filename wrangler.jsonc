@@ -5,11 +5,25 @@
   "no_bundle": true,
   "compatibility_date": "2026-12-24",
   "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": true,
   "assets": {
     "binding": "ASSETS",
     "directory": "./frontend/dist/client"
   },
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "PUBLIC_SANITY_PROJECT_ID": "mjzddt34",
+    "PUBLIC_SANITY_DATASET": "production",
+    "PUBLIC_SANITY_STUDIO_URL": "http://localhost:3333"
+  },
+  "previews": {
+    "vars": {
+      "PUBLIC_SANITY_PROJECT_ID": "mjzddt34",
+      "PUBLIC_SANITY_DATASET": "production",
+      "PUBLIC_SANITY_STUDIO_URL": "http://localhost:3333"
+    }
   }
 }
