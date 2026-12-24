@@ -30,3 +30,7 @@ Pingree-main/
 # Deployment metadata
 .vercel/
 .netlify/
+.wrangler/
+
+# Nested clone of this same repository
+aws-sanity-demo/

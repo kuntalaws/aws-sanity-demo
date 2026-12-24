@@ -13,7 +13,7 @@ Public site for **Anusha Web Solutions**: the design and motion of [anushaweb.co
 
 | Layer | Tech | Location |
 |-------|------|----------|
-| Public site | Astro (SSR, for draft preview) | `frontend/` |
+| Public site | Astro (SSR; Node locally, Cloudflare Workers on deploy) | `frontend/` |
 | CMS | Sanity Studio + Presentation | `studio/` |
 | Schemas | | `studio/schemaTypes/` |
 | GROQ (`defineQuery`) | | `frontend/src/sanity/lib/queries.ts` |
@@ -115,3 +115,14 @@ npm run typegen
 npm run check
 npm run build
 ```
+
+## 36Creative isolated tools
+
+This workspace is `d:\aws\new`. Git, GitHub CLI, and Cloudflare stay isolated from personal/global accounts.
+
+- Always use `& d:\aws\new\_tools\gh.ps1 ...` and `& d:\aws\new\_tools\wrangler.ps1 ...` inside this workspace.
+- Never use global `gh`, global `wrangler`, or `npx wrangler` here.
+- Prefer HTTPS GitHub remotes (`https://github.com/36creative/<repo>.git`). `%USERPROFILE%\.gitconfig-36creative` authenticates them through `gh.ps1`.
+- Before deploying or pushing, verify identity: `& d:\aws\new\_tools\gh.ps1 auth status` and `& d:\aws\new\_tools\wrangler.ps1 whoami` must show the 36Creative account.
+- Never deploy, delete, or change DNS without an explicit go-ahead.
+- Never print tokens or the contents of `d:\aws\new\_tools\.config`.
