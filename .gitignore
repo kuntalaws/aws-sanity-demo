@@ -34,3 +34,10 @@ Pingree-main/
 
 # Nested clone of this same repository
 aws-sanity-demo/
+
+# Local 36Creative workspace files (credentials, CLI wrappers, agent skills)
+_tools/
+.agents/
+.cursor/
+skills-lock.json
+
